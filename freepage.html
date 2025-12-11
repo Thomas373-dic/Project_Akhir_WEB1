@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri - Universitas Sebelas Maret</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .gallery-item {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="m-0 bg-[#f8f9fa] text-gray-800">
+
+  <div class="bg-[#0077b6] flex justify-between items-center px-10 py-1.5 border-b-[3px] border-[#fdd835] text-sm">
+    <div class="flex items-center">
+      <a href="#" class="text-white font-semibold no-underline mr-6 hover:border-b-2 hover:border-[#fdd835]">Berita Terkini</a>
+      <a href="#" class="text-white font-semibold no-underline mr-6 hover:border-b-2 hover:border-[#fdd835]">Alumni UNS</a>
+      <a href="#" class="text-white font-semibold no-underline mr-6 hover:border-b-2 hover:border-[#fdd835]">UNS SDG Report</a>
+      <span class="text-white font-semibold flex items-center gap-2">
+        <img src="https://flagcdn.com/w20/id.png" alt="ID" class="w-5"> ID ▼
+      </span>
+    </div>
+    <div class="flex items-center bg-white rounded overflow-hidden">
+      <input type="text" placeholder="Cari di UNS....." class="border-none outline-none px-2.5 py-1.5 w-44 text-black">
+      <button class="bg-[#4cbbf7] border-none text-white px-2.5 py-1.5 cursor-pointer">🔍</button>
+    </div>
+  </div>
+
+  <header class="flex justify-between items-center px-10 py-2 sticky top-0 z-[1000] bg-[#25aae1]">
+    <div class="flex items-center gap-5">
+      <img src="images/LogoUNS.png" alt="Logo UNS" class="h-9">
+      <img src="images/DiktiUNS.png" alt="Dikti" class="h-9">
+    </div>
+
+    <nav class="flex gap-8 items-center relative">
+      <a href="index.html" class="no-underline text-white font-bold hover:border-b-2 hover:border-[#fdd835]">Beranda</a>
+      <a href="biodata.html" class="no-underline text-white font-bold hover:border-b-2 hover:border-[#fdd835]">Biodata</a>
+      <a href="contact_us.html" class="no-underline text-white font-bold hover:border-b-2 hover:border-[#fdd835]">Hubungi Kami</a>
+      <a href="posts.html" class="no-underline text-white font-bold border-b-2 border-[#fdd835]">Posts</a>
+      <a href="freepage.html" class="no-underline text-white font-bold hover:border-b-2 hover:border-[#fdd835]">Galeri</a>
+      
+      <div class="relative">
+        <a href="#" onclick="toggleDropdown(event)" class="no-underline text-white font-bold hover:border-b-2 hover:border-[#fdd835]">Link Eksternal ▼</a>
+        <div id="externalLinksDropdown" class="hidden absolute top-9 left-0 bg-white rounded min-w-[180px] shadow-lg z-50">
+          <a href="https://fti.unai.edu" target="_blank" class="block text-[#0775a8] px-4 py-2.5 no-underline font-medium hover:bg-[#f4f6f7]">FTI UNAI</a>
+          <a href="https://www.unai.edu" target="_blank" class="block text-[#0775a8] px-4 py-2.5 no-underline font-medium hover:bg-[#f4f6f7]">Situs Web UNAI</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <script>
+    function toggleDropdown(event) {
+      event.preventDefault();
+      const dropdown = document.getElementById('externalLinksDropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    window.addEventListener('click', function(e) {
+      const dropdown = document.getElementById('externalLinksDropdown');
+      if (!e.target.closest('.relative')) {
+        dropdown.classList.add('hidden');
+      }
+    });
+  </script>
+
+  <section class="bg-gradient-to-r from-[#0f9ff8] to-[#0077b6] text-center py-16 px-5">
+    <h1 class="text-5xl font-extrabold text-white mb-3">GALERI KAMPUS UNS</h1>
+    <p class="text-white text-xl">Keindahan dan Kehidupan di Universitas Sebelas Maret</p>
+    <div class="w-48 h-1 bg-yellow-400 mx-auto mt-4 rounded"></div>
+  </section>
+
+  <section class="bg-white py-12">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="text-center p-6 bg-gradient-to-br from-[#e3f2fd] to-white rounded-lg shadow-md hover:shadow-lg transition-shadow">
+          <i class="fas fa-university text-4xl text-[#0077b6] mb-3"></i>
+          <h3 class="text-3xl font-bold text-[#0077b6] mb-2">11</h3>
+          <p class="text-gray-600 font-medium">Fakultas</p>
+        </div>
+        <div class="text-center p-6 bg-gradient-to-br from-[#e3f2fd] to-white rounded-lg shadow-md hover:shadow-lg transition-shadow">
+          <i class="fas fa-graduation-cap text-4xl text-[#0077b6] mb-3"></i>
+          <h3 class="text-3xl font-bold text-[#0077b6] mb-2">35,000+</h3>
+          <p class="text-gray-600 font-medium">Mahasiswa</p>
+        </div>
+        <div class="text-center p-6 bg-gradient-to-br from-[#e3f2fd] to-white rounded-lg shadow-md hover:shadow-lg transition-shadow">
+          <i class="fas fa-chalkboard-teacher text-4xl text-[#0077b6] mb-3"></i>
+          <h3 class="text-3xl font-bold text-[#0077b6] mb-2">1,500+</h3>
+          <p class="text-gray-600 font-medium">Dosen</p>
+        </div>
+        <div class="text-center p-6 bg-gradient-to-br from-[#e3f2fd] to-white rounded-lg shadow-md hover:shadow-lg transition-shadow">
+          <i class="fas fa-trophy text-4xl text-[#0077b6] mb-3"></i>
+          <h3 class="text-3xl font-bold text-[#0077b6] mb-2">100+</h3>
+          <p class="text-gray-600 font-medium">Prestasi Internasional</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 px-5 bg-[#f8f9fa]">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-[#0077b6] text-center mb-3">Galeri Foto Kampus</h2>
+      <div class="w-32 h-1 bg-[#fdd835] mx-auto mb-10 rounded"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="gallery-item bg-white rounded-lg overflow-hidden shadow-lg cursor-pointer" onclick="openModal
+        ('https://uns.ac.id/wp-content/uploads/2023/05/uns-campus.jpg')">
+          <img src="images/gedung_utama.png" alt="Kampus UNS" class="w-full h-64 object-cover">
+          <div class="p-4">
+            <h3 class="font-bold text-lg text-[#0077b6] mb-2">Gedung Utama UNS</h3>
+            <p class="text-gray-600 text-sm">Pemandangan megah gedung utama Universitas Sebelas Maret</p>
+          </div>
+        </div>
+
+        <div class="gallery-item bg-white rounded-lg overflow-hidden shadow-lg cursor-pointer" onclick="openModal
+        ('https://uns.ac.id/wp-content/uploads/2024/11/sadjiman-150x150.jpg')">
+          <img src="images/lambangUNS.png" alt="Lambang UNS" class="w-full h-64 object-cover">
+          <div class="p-4">
+            <h3 class="font-bold text-lg text-[#0077b6] mb-2">Lambang UNS</h3>
+            <p class="text-gray-600 text-sm">Lambang kebanggaan Universitas Sebelas Maret</p>
+          </div>
+        </div>
+
+        <div class="gallery-item bg-white rounded-lg overflow-hidden shadow-lg cursor-pointer" onclick="openModal
+        ('https://uns.ac.id/wp-content/uploads/2024/11/tmmin-150x150.jpg')">
+          <img src="images/kegiatanUNS.png" alt="Kegiatan UNS" class="w-full h-64 object-cover">
+          <div class="p-4">
+            <h3 class="font-bold text-lg text-[#0077b6] mb-2">Pelatihan TMMIN</h3>
+            <p class="text-gray-600 text-sm">Kolaborasi industri dan pendidikan di UNS</p>
+          </div>
+        </div>
+
+        <div class="gallery-item bg-white rounded-lg overflow-hidden shadow-lg cursor-pointer" onclick="openModal
+        ('https://uns.ac.id/wp-content/uploads/2024/11/lpdp-150x150.jpg')">
+          <img src="images/kegiatanUNS2.png" alt="Kegiatan Mahasiswa" class="w-full h-64 object-cover">
+          <div class="p-4">
+            <h3 class="font-bold text-lg text-[#0077b6] mb-2">Kegiatan LPDP</h3>
+            <p class="text-gray-600 text-sm">Musyawarah tahunan LPDP UNS</p>
+          </div>
+        </div>
+
+        <div class="gallery-item bg-white rounded-lg overflow-hidden shadow-lg cursor-pointer" onclick="openModal
+        ('https://uns.ac.id/wp-content/uploads/2024/11/tipes-150x150.jpg')">
+          <img src="images/pengabdianMSYRKT.png" alt="Pengabdian Masyarakat" class="w-full h-64 object-cover">
+          <div class="p-4">
+            <h3 class="font-bold text-lg text-[#0077b6] mb-2">Pengabdian Masyarakat</h3>
+            <p class="text-gray-600 text-sm">Kolaborasi mahasiswa UNS dan Belanda</p>
+          </div>
+        </div>
+
+        <div class="gallery-item bg-white rounded-lg overflow-hidden shadow-lg cursor-pointer" onclick="openModal
+        ('https://uns.ac.id/wp-content/uploads/2024/11/cover-majalah-uns.jpg')">
+          <img src="images/majalahUNS.png" alt="Majalah UNS" class="w-full h-64 object-cover">
+          <div class="p-4">
+            <h3 class="font-bold text-lg text-[#0077b6] mb-2">Majalah UNS</h3>
+            <p class="text-gray-600 text-sm">Edisi terbaru majalah UNS</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="py-16 px-5 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl font-bold text-[#0077b6] text-center mb-3">Video Profil UNS</h2>
+    <div class="w-32 h-1 bg-[#fdd835] mx-auto mb-10 rounded"></div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+      <div class="bg-gray-100 rounded-lg overflow-hidden shadow-lg">
+        <div class="aspect-video">
+          <iframe 
+            class="w-full h-full"
+            src="https://www.youtube.com/embed/pJ-889-2vKQ"
+            title="Video Profil UNS Kampus Berdampak"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-lg text-[#0077b6] mb-2">Profil UNS Kampus Berdampak</h3>
+          <p class="text-gray-600 text-sm">Video resmi profil Universitas Sebelas Maret di YouTube</p>
+        </div>
+      </div>
+
+      <div class="bg-gray-100 rounded-lg overflow-hidden shadow-lg">
+        <div class="aspect-video">
+          <iframe 
+            class="w-full h-full"
+            src="https://www.youtube.com/embed/n6XVTEE-1I4"
+            title="Virtual Tour UNS"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-lg text-[#0077b6] mb-2">Virtual Tour Kampus UNS</h3>
+          <p class="text-gray-600 text-sm">Jelajahi kampus UNS secara virtual melalui video</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <section class="py-16 px-5 bg-[#f8f9fa]">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-[#0077b6] text-center mb-3">Lokasi Kampus</h2>
+      <div class="w-32 h-1 bg-[#fdd835] mx-auto mb-10 rounded"></div>
+
+      <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3953.158917760595!2d110.8572!3d-7
+          .5582!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a16885c3a31b7%3A0x5824cc7d3c3a19
+          a!2sUniversitas%20Sebelas%20Maret%20(UNS)!5e0!3m2!1sen!2sid!4v1700000000000"
+          width="100%" 
+          height="450" 
+          style="border:0;" 
+          allowfullscreen 
+          loading="lazy" 
+          class="w-full">
+        </iframe>
+        <div class="p-6">
+          <div class="flex items-start gap-4">
+            <i class="fas fa-map-marker-alt text-2xl text-[#0077b6] mt-1"></i>
+            <div>
+              <h3 class="font-bold text-lg text-[#0077b6] mb-2">Alamat</h3>
+              <p class="text-gray-700 leading-relaxed">
+                Jalan Ir. Sutami 36 Kentingan, Jebres, Surakarta, Jawa Tengah, Indonesia 57126
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <span class="absolute top-5 right-10 text-white text-5xl font-bold cursor-pointer hover:text-[#fdd835] transition-colors">&times;</span>
+    <img id="modalImage" class="modal-content rounded-lg">
+  </div>
+
+  <footer class="bg-[#0d0d0d] text-white w-full">
+    <div class="flex justify-around items-center flex-wrap py-2.5 px-2.5 border-b border-[#222]">
+      <div class="text-center m-2.5 mx-6 cursor-pointer hover:opacity-80 transition-opacity">
+        <p class="text-2xl font-semibold text-white">LAPORAN KEUANGAN</p>
+      </div>
+      <div class="text-center m-2.5 mx-6 cursor-pointer hover:opacity-80 transition-opacity">
+        <p class="text-2xl font-semibold text-white">PPID</p>
+      </div>
+      <div class="text-center m-2.5 mx-6 cursor-pointer hover:opacity-80 transition-opacity">
+        <p class="text-2xl font-semibold text-white">LAPOR!</p>
+      </div>
+      <div class="text-center m-2.5 mx-6 cursor-pointer hover:opacity-80 transition-opacity">
+        <p class="text-2xl font-semibold text-white">SPMB</p>
+      </div>
+      <div class="text-center m-2.5 mx-6 cursor-pointer hover:opacity-80 transition-opacity">
+        <p class="text-2xl font-semibold text-white">Smartin</p>
+      </div>
+      <div class="text-center m-2.5 mx-6 cursor-pointer hover:opacity-80 transition-opacity">
+        <p class="text-2xl font-semibold text-white">cariyanlik</p>
+      </div>
+    </div>
+
+    <div class="flex justify-around items-start py-14 px-14 flex-wrap gap-24 border-b border-[#222]">
+      <div class="flex-1 min-w-[100px]">
+        <img src="images/logoUNS2.png" alt="Logo" class="w-36 h-auto mb-1">
+        <p class="text-sm text-[#ccc] leading-relaxed">
+          Jalan Ir. Sutami 36 Kentingan, Jebres, Surakarta, Jawa Tengah, Indonesia 57126.<br>
+          sebelasmaret@mail.uns.ac.id<br>
+          Telepon 0271-646994 | Faksimile: 0271-646655<br>
+          WA (+62) 851 5672 3341
+        </p>
+      </div>
+
+      <div class="flex-1 min-w-[100px]">
+        <h3 class="text-white mb-5 text-2xl font-bold">Peta Lokasi</h3>
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3953.158917760595!2d110.8572!3d
+          -7.5582!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a16885c3a31b7%3A0x5824cc7d3
+          c3a19a!2sUniversitas%20Sebelas%20Maret%20(UNS)!5e0!3m2!1sen!2sid!4v1700000000000"
+          width="270" height="170" style="border:0;" allowfullscreen loading="lazy" class="rounded">
+        </iframe>
+      </div>
+
+      <div class="flex-1 min-w-[100px]">
+        <h3 class="text-white mb-5 text-2xl font-bold">Layanan Sistem</h3>
+        <ul class="list-none p-0">
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Open Course Ware</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">SPADA UNS</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">SIAKAD UNS</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">SIMPEG UNS</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Kantor Hukum UNS</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Satgas PPK</a></li>
+        </ul>
+      </div>
+
+      <div class="flex-1 min-w-[100px]">
+        <h3 class="text-white mb-5 text-2xl font-bold">Portal Informasi</h3>
+        <ul class="list-none p-0">
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">SPMB UNS</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Akademik</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Kemahasiswaan</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Kepegawaian</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Laman UNS</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Umpan Balik Laman</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="text-center py-2.5 px-5 pb-4">
+      <div class="mb-4">
+        <p class="font-semibold mb-2.5">Sosial Media UNS</p>
+        <div class="flex justify-center gap-5">
+          <a href="#" class="text-white text-xl hover:text-[#fdd835] transition-colors"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="text-white text-xl hover:text-[#fdd835] transition-colors"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="text-white text-xl hover:text-[#fdd835] transition-colors"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="text-white text-xl hover:text-[#fdd835] transition-colors"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="text-white text-xl hover:text-[#fdd835] transition-colors"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <hr class="border-none h-px bg-[#333333] my-4 mx-auto w-full">
+      <p class="text-xs text-[#ccc] mt-2.5">Copyright © 2025 Universitas Sebelas Maret</p>
+    </div>
+  </footer>
+
+
+  <div class="fixed bottom-5 right-5 bg-[#50c7fe] rounded-full w-12 h-12 flex justify-center items-center text-2xl cursor-pointer hover:bg-[#3ab5ec] transition-colors" title="Aksesibilitas">
+    🚹
+  </div>
+
+  <script>
+    function openModal(imageSrc) {
+      const modal = document.getElementById('imageModal');
+      const modalImg = document.getElementById('modalImage');
+      modal.classList.add('active');
+      modalImg.src = imageSrc;
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('imageModal');
+      modal.classList.remove('active');
+    }
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeModal();
+      }
+    });
+  </script>
+
+</body>
+</html>

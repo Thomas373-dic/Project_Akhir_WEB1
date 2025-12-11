@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hubungi Kami - Universitas Sebelas Maret</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+<body class="m-0 bg-[#f8f9fa] text-gray-800">
+
+  <div class="bg-[#0077b6] flex justify-between items-center px-10 py-1.5 border-b-[3px] border-[#fdd835] text-sm">
+    <div class="flex items-center">
+      <a href="#" class="text-white font-semibold no-underline mr-6 hover:border-b-2 hover:border-[#fdd835]">Berita Terkini</a>
+      <a href="#" class="text-white font-semibold no-underline mr-6 hover:border-b-2 hover:border-[#fdd835]">Alumni UNS</a>
+      <a href="#" class="text-white font-semibold no-underline mr-6 hover:border-b-2 hover:border-[#fdd835]">UNS SDG Report</a>
+      <span class="text-white font-semibold flex items-center gap-2">
+        <img src="https://flagcdn.com/w20/id.png" alt="ID" class="w-5"> ID ▼
+      </span>
+    </div>
+    <div class="flex items-center bg-white rounded overflow-hidden">
+      <input type="text" placeholder="Cari di UNS....." class="border-none outline-none px-2.5 py-1.5 w-44 text-black">
+      <button class="bg-[#4cbbf7] border-none text-white px-2.5 py-1.5 cursor-pointer">🔍</button>
+    </div>
+  </div>
+
+  <header class="flex justify-between items-center px-10 py-2 sticky top-0 z-[1000] bg-[#25aae1]">
+    <div class="flex items-center gap-5">
+      <img src="images/LogoUNS.png" alt="Logo UNS" class="h-9">
+      <img src="images/DiktiUNS.png" alt="Dikti" class="h-9">
+    </div>
+
+    <nav class="flex gap-8 items-center relative">
+      <a href="index.html" class="no-underline text-white font-bold hover:border-b-2 hover:border-[#fdd835]">Beranda</a>
+      <a href="biodata.html" class="no-underline text-white font-bold hover:border-b-2 hover:border-[#fdd835]">Biodata</a>
+      <a href="contact_us.html" class="no-underline text-white font-bold border-b-2 border-[#fdd835]">Hubungi Kami</a>
+      <a href="posts.html" class="no-underline text-white font-bold hover:border-b-2 hover:border-[#fdd835]">Posts</a>
+      <a href="freepage.html" class="no-underline text-white font-bold hover:border-b-2 hover:border-[#fdd835]">Galeri</a>
+      
+      <div class="relative">
+        <a href="#" onclick="toggleDropdown(event)" class="no-underline text-white font-bold hover:border-b-2 hover:border-[#fdd835]">Link Eksternal ▼</a>
+        <div id="externalLinksDropdown" class="hidden absolute top-9 left-0 bg-white rounded min-w-[180px] shadow-lg z-50">
+          <a href="https://fti.unai.edu" target="_blank" class="block text-[#0775a8] px-4 py-2.5 no-underline font-medium hover:bg-[#f4f6f7]">FTI UNAI</a>
+          <a href="https://www.unai.edu" target="_blank" class="block text-[#0775a8] px-4 py-2.5 no-underline font-medium hover:bg-[#f4f6f7]">Situs Web UNAI</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <script>
+    function toggleDropdown(event) {
+      event.preventDefault();
+      const dropdown = document.getElementById('externalLinksDropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    window.addEventListener('click', function(e) {
+      const dropdown = document.getElementById('externalLinksDropdown');
+      if (!e.target.closest('.relative')) {
+        dropdown.classList.add('hidden');
+      }
+    });
+  </script>
+
+  <section class="bg-[#0f9ff8] text-center py-12 px-5">
+    <h1 class="text-4xl font-extrabold text-white mb-2">FORMULIR PENDAFTARAN SISWA</h1>
+    <p class="text-white text-lg">Silakan lengkapi formulir di bawah ini dengan data yang benar</p>
+    <div class="w-48 h-1 bg-yellow-400 mx-auto mt-3 rounded"></div>
+  </section>
+
+  <section class="max-w-4xl mx-auto py-14 px-5">
+    <div id="successMessage" class="hidden bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-6 rounded" role="alert">
+      <div class="flex items-center">
+        <i class="fas fa-check-circle text-2xl mr-3"></i>
+        <div>
+          <p class="font-bold">Pendaftaran Berhasil!</p>
+          <p class="text-sm">Data Anda telah berhasil dikirim. Terima kasih telah mendaftar.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="errorContainer" class="hidden"></div>
+
+    <div class="bg-white rounded-lg shadow-lg p-8">
+      <div class="flex items-center gap-3 mb-6">
+        <i class="fas fa-user-plus text-3xl text-[#0077b6]"></i>
+        <h2 class="text-2xl font-bold text-[#0077b6]">Data Pendaftaran</h2>
+      </div>
+      
+      <div id="registrationForm">
+        <div class="mb-6">
+          <label for="fullName" class="block text-gray-700 font-semibold mb-2">
+            Nama Lengkap <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="fullName" 
+            name="fullName"
+            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#0077b6]
+             focus:ring-2 focus:ring-[#0077b6] focus:ring-opacity-20 outline-none transition-all"
+            placeholder="Masukkan nama lengkap Anda">
+        </div>
+
+        <div class="mb-6">
+          <label for="studentId" class="block text-gray-700 font-semibold mb-2">
+            NIM (Nomor Induk Mahasiswa) <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="studentId" 
+            name="studentId"
+            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#0077b6] focus:ring-2
+             focus:ring-[#0077b6] focus:ring-opacity-20 outline-none transition-all"
+            placeholder="Contoh: 2482009">
+        </div>
+
+        <div class="mb-6">
+          <label for="email" class="block text-gray-700 font-semibold mb-2">
+            Alamat Email <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email"
+            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#0077b6]
+             focus:ring-2 focus:ring-[#0077b6] focus:ring-opacity-20 outline-none transition-all"
+            placeholder="contoh@student.unai.edu">
+        </div>
+
+        <div class="mb-6">
+          <label for="faculty" class="block text-gray-700 font-semibold mb-2">
+            Fakultas/Jurusan <span class="text-red-500">*</span>
+          </label>
+          <select 
+            id="faculty" 
+            name="faculty"
+            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#0077b6]
+             focus:ring-2 focus:ring-[#0077b6] focus:ring-opacity-20 outline-none transition-all cursor-pointer">
+            <option value="">-- Pilih Fakultas/Jurusan --</option>
+            <option value="Teknik">Fakultas Teknik</option>
+            <option value="MIPA">Fakultas MIPA</option>
+            <option value="Ekonomi">Fakultas Ekonomi dan Bisnis</option>
+            <option value="Hukum">Fakultas Hukum</option>
+            <option value="Pertanian">Fakultas Pertanian</option>
+            <option value="Kedokteran">Fakultas Kedokteran</option>
+            <option value="Ilmu Sosial">Fakultas Ilmu Sosial dan Politik</option>
+            <option value="Sastra">Fakultas Ilmu Budaya</option>
+          </select>
+        </div>
+
+        <div class="mb-6">
+          <label for="birthDate" class="block text-gray-700 font-semibold mb-2">
+            Tanggal Lahir <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="date" 
+            id="birthDate" 
+            name="birthDate"
+            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#0077b6] focus:
+            ring-2 focus:ring-[#0077b6] focus:ring-opacity-20 outline-none transition-all cursor-pointer">
+        </div>
+
+        <div class="mb-6">
+          <label class="block text-gray-700 font-semibold mb-2">
+            Jenis Kelamin <span class="text-red-500">*</span>
+          </label>
+          <div class="flex gap-6">
+            <label class="flex items-center cursor-pointer">
+              <input 
+                type="radio" 
+                name="gender" 
+                value="Pria"
+                class="w-4 h-4 text-[#0077b6] border-gray-300 focus:ring-[#0077b6] focus:ring-2 cursor-pointer">
+              <span class="ml-2 text-gray-700">Pria</span>
+            </label>
+            <label class="flex items-center cursor-pointer">
+              <input 
+                type="radio" 
+                name="gender" 
+                value="Wanita"
+                class="w-4 h-4 text-[#0077b6] border-gray-300 focus:ring-[#0077b6] focus:ring-2 cursor-pointer">
+              <span class="ml-2 text-gray-700">Wanita</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <label for="address" class="block text-gray-700 font-semibold mb-2">
+            Alamat <span class="text-red-500">*</span>
+          </label>
+          <textarea 
+            id="address" 
+            name="address"
+            rows="4"
+            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#0077b6] focus:ring-2
+             focus:ring-[#0077b6] focus:ring-opacity-20 outline-none transition-all resize-none"
+            placeholder="Masukkan alamat lengkap Anda"></textarea>
+        </div>
+
+        <div class="mb-6">
+          <label for="phone" class="block text-gray-700 font-semibold mb-2">
+            Nomor Telepon <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="tel" 
+            id="phone" 
+            name="phone"
+            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-[#0077b6] focus:ring-2 
+            focus:ring-[#0077b6] focus:ring-opacity-20 outline-none transition-all"
+            placeholder="Contoh: 081234567890">
+          <p class="text-sm text-gray-500 mt-1">Minimal 10 digit, hanya angka</p>
+        </div>
+
+        <div class="flex gap-4">
+          <button 
+            type="button"
+            onclick="submitForm()"
+            class="flex-1 bg-[#0077b6] text-white py-3 px-6 rounded-lg font-semibold hover:bg-
+            [#005f91] transition-colors duration-300 flex items-center justify-center gap-2">
+            <i class="fas fa-paper-plane"></i>
+            Kirim Pendaftaran
+          </button>
+          <button 
+            type="button"
+            onclick="resetForm()"
+            class="bg-gray-500 text-white py-3 px-6 rounded-lg font-semibold
+             hover:bg-gray-600 transition-colors duration-300">
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-[#0d0d0d] text-white w-full mt-12">
+    <div class="flex justify-around items-center flex-wrap py-2.5 px-2.5 border-b border-[#222]">
+      <div class="text-center m-2.5 mx-6 cursor-pointer hover:opacity-80 transition-opacity">
+        <p class="text-2xl font-semibold text-white">LAPORAN KEUANGAN</p>
+      </div>
+      <div class="text-center m-2.5 mx-6 cursor-pointer hover:opacity-80 transition-opacity">
+        <p class="text-2xl font-semibold text-white">PPID</p>
+      </div>
+      <div class="text-center m-2.5 mx-6 cursor-pointer hover:opacity-80 transition-opacity">
+        <p class="text-2xl font-semibold text-white">LAPOR!</p>
+      </div>
+      <div class="text-center m-2.5 mx-6 cursor-pointer hover:opacity-80 transition-opacity">
+        <p class="text-2xl font-semibold text-white">SPMB</p>
+      </div>
+      <div class="text-center m-2.5 mx-6 cursor-pointer hover:opacity-80 transition-opacity">
+        <p class="text-2xl font-semibold text-white">Smartin</p>
+      </div>
+      <div class="text-center m-2.5 mx-6 cursor-pointer hover:opacity-80 transition-opacity">
+        <p class="text-2xl font-semibold text-white">cariyanlik</p>
+      </div>
+    </div>
+
+    <div class="flex justify-around items-start py-14 px-14 flex-wrap gap-24 border-b border-[#222]">
+      <div class="flex-1 min-w-[100px]">
+        <img src="https://uns.ac.id/wp-content/uploads/2023/05/logo-uns.png" alt="Logo" class="w-36 h-auto mb-1">
+        <p class="text-sm text-[#ccc] leading-relaxed">
+          Jalan Ir. Sutami 36 Kentingan, Jebres, Surakarta, Jawa Tengah, Indonesia 57126.<br>
+          sebelasmaret@mail.uns.ac.id<br>
+          Telepon 0271-646994 | Faksimile: 0271-646655<br>
+          WA (+62) 851 5672 3341
+        </p>
+      </div>
+
+      <div class="flex-1 min-w-[100px]">
+        <h3 class="text-white mb-5 text-2xl font-bold">Peta Lokasi</h3>
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3953.158917760595!2d110.8572!3d-7
+          .5582!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a16885c3a31b7%3A0x5824cc7d3c3a19
+          a!2sUniversitas%20Sebelas%20Maret%20(UNS)!5e0!3m2!1sen!2sid!4v1700000000000"
+          width="270" height="170" style="border:0;" allowfullscreen loading="lazy" class="rounded">
+        </iframe>
+      </div>
+
+      <div class="flex-1 min-w-[100px]">
+        <h3 class="text-white mb-5 text-2xl font-bold">Layanan Sistem</h3>
+        <ul class="list-none p-0">
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Open Course Ware</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">SPADA UNS</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">SIAKAD UNS</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">SIMPEG UNS</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Kantor Hukum UNS</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Satgas PPK</a></li>
+        </ul>
+      </div>
+
+      <div class="flex-1 min-w-[100px]">
+        <h3 class="text-white mb-5 text-2xl font-bold">Portal Informasi</h3>
+        <ul class="list-none p-0">
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">SPMB UNS</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Akademik</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Kemahasiswaan</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Kepegawaian</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Laman UNS</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Umpan Balik Laman</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="text-center py-2.5 px-5 pb-4">
+      <div class="mb-4">
+        <p class="font-semibold mb-2.5">Sosial Media UNS</p>
+        <div class="flex justify-center gap-5">
+          <a href="#" class="text-white text-xl hover:text-[#fdd835] transition-colors"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="text-white text-xl hover:text-[#fdd835] transition-colors"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="text-white text-xl hover:text-[#fdd835] transition-colors"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="text-white text-xl hover:text-[#fdd835] transition-colors"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="text-white text-xl hover:text-[#fdd835] transition-colors"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <hr class="border-none h-px bg-[#333333] my-4 mx-auto w-full">
+      <p class="text-xs text-[#ccc] mt-2.5">Copyright © 2025 Universitas Sebelas Maret</p>
+    </div>
+  </footer>
+
+  <div class="fixed bottom-5 right-5 bg-[#50c7fe] rounded-full w-12 h-12
+   flex justify-center items-center text-2xl cursor-pointer hover:bg-[#3ab5ec] transition-colors" title="Aksesibilitas">
+    🚹
+  </div>
+
+  <script>
+    function submitForm() {
+      const errorContainer = document.getElementById('errorContainer');
+      const successMessage = document.getElementById('successMessage');
+      errorContainer.innerHTML = '';
+      errorContainer.classList.add('hidden');
+      successMessage.classList.add('hidden');
+      
+      const errors = [];
+      
+      const fullName = document.getElementById('fullName').value.trim();
+      const studentId = document.getElementById('studentId').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const faculty = document.getElementById('faculty').value;
+      const birthDate = document.getElementById('birthDate').value;
+      const gender = document.querySelector('input[name="gender"]:checked');
+      const address = document.getElementById('address').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      
+      if (!fullName) errors.push('Nama Lengkap harus diisi');
+      if (!studentId) errors.push('NIM harus diisi');
+      if (!email) {
+        errors.push('Email harus diisi');
+      } else {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          errors.push('Format email tidak valid');
+        }
+      }
+      if (!faculty) errors.push('Fakultas/Jurusan harus dipilih');
+      if (!birthDate) errors.push('Tanggal Lahir harus diisi');
+      if (!gender) errors.push('Jenis Kelamin harus dipilih');
+      if (!address) errors.push('Alamat harus diisi');
+      if (!phone) {
+        errors.push('Nomor Telepon harus diisi');
+      } else {
+        const phoneRegex = /^[0-9]+$/;
+        if (!phoneRegex.test(phone)) {
+          errors.push('Nomor Telepon hanya boleh berisi angka');
+        } else if (phone.length < 10) {
+          errors.push('Nomor Telepon minimal 10 digit');
+        }
+      }
+      
+      if (errors.length > 0) {
+        let errorHTML = '<div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6 rounded">';
+        errorHTML += '<div class="flex items-start">';
+        errorHTML += '<i class="fas fa-exclamation-circle text-2xl mr-3 mt-1"></i>';
+        errorHTML += '<div><p class="font-bold mb-2">Terdapat kesalahan dalam pengisian form:</p><ul class="list-disc list-inside space-y-1">';
+        errors.forEach(error => {
+          errorHTML += `<li class="text-sm">${error}</li>`;
+        });
+        errorHTML += '</ul></div></div></div>';
+        errorContainer.innerHTML = errorHTML;
+        errorContainer.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      
+      successMessage.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      setTimeout(() => {
+        document.getElementById('fullName').value = '';
+        document.getElementById('studentId').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('faculty').value = '';
+        document.getElementById('birthDate').value = '';
+        const genderInputs = document.querySelectorAll('input[name="gender"]');
+        genderInputs.forEach(input => input.checked = false);
+        document.getElementById('address').value = '';
+        document.getElementById('phone').value = '';
+      }, 2000);
+    }
+    
+    function resetForm() {
+      document.getElementById('fullName').value = '';
+      document.getElementById('studentId').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('faculty').value = '';
+      document.getElementById('birthDate').value = '';
+      const genderInputs = document.querySelectorAll('input[name="gender"]');
+      genderInputs.forEach(input => input.checked = false);
+      document.getElementById('address').value = '';
+      document.getElementById('phone').value = '';
+      document.getElementById('errorContainer').innerHTML = '';
+      document.getElementById('errorContainer').classList.add('hidden');
+      document.getElementById('successMessage').classList.add('hidden');
+    }
+  </script>
+
+</body>
+</html>

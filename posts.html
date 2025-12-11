@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posts - Universitas Sebelas Maret</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+<body class="m-0 bg-[#f8f9fa] text-gray-800">
+
+  <div class="bg-[#0077b6] flex justify-between items-center px-10 py-1.5 border-b-[3px] border-[#fdd835] text-sm">
+    <div class="flex items-center">
+      <a href="#" class="text-white font-semibold no-underline mr-6 hover:border-b-2 hover:border-[#fdd835]">Berita Terkini</a>
+      <a href="#" class="text-white font-semibold no-underline mr-6 hover:border-b-2 hover:border-[#fdd835]">Alumni UNS</a>
+      <a href="#" class="text-white font-semibold no-underline mr-6 hover:border-b-2 hover:border-[#fdd835]">UNS SDG Report</a>
+      <span class="text-white font-semibold flex items-center gap-2">
+        <img src="https://flagcdn.com/w20/id.png" alt="ID" class="w-5"> ID ▼
+      </span>
+    </div>
+    <div class="flex items-center bg-white rounded overflow-hidden">
+      <input type="text" placeholder="Cari di UNS....." class="border-none outline-none px-2.5 py-1.5 w-44 text-black">
+      <button class="bg-[#4cbbf7] border-none text-white px-2.5 py-1.5 cursor-pointer">🔍</button>
+    </div>
+  </div>
+
+  <header class="flex justify-between items-center px-10 py-2 sticky top-0 z-[1000] bg-[#25aae1]">
+    <div class="flex items-center gap-5">
+      <img src="images/LogoUNS.png" alt="Logo UNS" class="h-9">
+      <img src="images/DiktiUNS.png" alt="Dikti" class="h-9">
+    </div>
+
+    <nav class="flex gap-8 items-center relative">
+      <a href="index.html" class="no-underline text-white font-bold hover:border-b-2 hover:border-[#fdd835]">Beranda</a>
+      <a href="biodata.html" class="no-underline text-white font-bold hover:border-b-2 hover:border-[#fdd835]">Biodata</a>
+      <a href="contact_us.html" class="no-underline text-white font-bold hover:border-b-2 hover:border-[#fdd835]">Hubungi Kami</a>
+      <a href="posts.html" class="no-underline text-white font-bold border-b-2 border-[#fdd835]">Posts</a>
+      <a href="freepage.html" class="no-underline text-white font-bold hover:border-b-2 hover:border-[#fdd835]">Galeri</a>
+      
+      <div class="relative">
+        <a href="#" onclick="toggleDropdown(event)" class="no-underline text-white font-bold hover:border-b-2 hover:border-[#fdd835]">Link Eksternal ▼</a>
+        <div id="externalLinksDropdown" class="hidden absolute top-9 left-0 bg-white rounded min-w-[180px] shadow-lg z-50">
+          <a href="https://fti.unai.edu" target="_blank" class="block text-[#0775a8] px-4 py-2.5 no-underline font-medium hover:bg-[#f4f6f7]">FTI UNAI</a>
+          <a href="https://www.unai.edu" target="_blank" class="block text-[#0775a8] px-4 py-2.5 no-underline font-medium hover:bg-[#f4f6f7]">Situs Web UNAI</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <script>
+    function toggleDropdown(event) {
+      event.preventDefault();
+      const dropdown = document.getElementById('externalLinksDropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    window.addEventListener('click', function(e) {
+      const dropdown = document.getElementById('externalLinksDropdown');
+      if (!e.target.closest('.relative')) {
+        dropdown.classList.add('hidden');
+      }
+    });
+  </script>
+
+  <section class="bg-[#0f9ff8] text-center py-12 px-5">
+    <h1 class="text-4xl font-extrabold text-white mb-2">DATA POSTS</h1>
+    <p class="text-white text-lg">Informasi dari JSONPlaceholder API</p>
+    <div class="w-48 h-1 bg-yellow-400 mx-auto mt-3 rounded"></div>
+  </section>
+
+  <section class="max-w-6xl mx-auto py-14 px-5">
+    <div id="loadingIndicator" class="flex flex-col items-center justify-center py-12">
+      <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-[#0077b6] mb-4"></div>
+      <p class="text-gray-600 text-lg font-semibold">Memuat data...</p>
+    </div>
+
+    <div id="errorMessage" class="hidden bg-red-100 border-l-4 border-red-500 text-red-700 p-6 rounded-lg">
+      <div class="flex items-center">
+        <i class="fas fa-exclamation-triangle text-3xl mr-4"></i>
+        <div>
+          <p class="font-bold text-lg">Gagal Memuat Data</p>
+          <p class="text-sm mt-1">Terjadi kesalahan saat mengambil data dari server. Silakan coba lagi nanti.</p>
+        </div>
+      </div>
+    </div>
+  <div id="postsContainer" class="hidden space-y-6"></div>
+
+  
+    <div id="postsTable" class="hidden bg-white rounded-lg shadow-lg overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-gradient-to-r from-[#0f9ff8] to-[#0077b6] text-white">
+            <tr>
+              <th class="px-6 py-4 text-left font-semibold">ID</th>
+              <th class="px-6 py-4 text-left font-semibold">Judul</th>
+              <th class="px-6 py-4 text-left font-semibold">Konten</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  
+    <div id="viewToggle" class="hidden flex justify-center gap-4 mt-8">
+      <button 
+        onclick="showCardView()" 
+        id="cardViewBtn"
+        class="bg-[#0077b6] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#005f91] transition-colors flex items-center gap-2">
+        <i class="fas fa-th-large"></i>
+        Tampilan Kartu
+      </button>
+      <button 
+        onclick="showTableView()" 
+        id="tableViewBtn"
+        class="bg-gray-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-600 transition-colors flex items-center gap-2">
+        <i class="fas fa-table"></i>
+        Tampilan Tabel
+      </button>
+    </div>
+  </section>
+
+  <footer class="bg-[#0d0d0d] text-white w-full mt-12">
+    <div class="flex justify-around items-center flex-wrap py-2.5 px-2.5 border-b border-[#222]">
+      <div class="text-center m-2.5 mx-6 cursor-pointer hover:opacity-80 transition-opacity">
+        <p class="text-2xl font-semibold text-white">LAPORAN KEUANGAN</p>
+      </div>
+      <div class="text-center m-2.5 mx-6 cursor-pointer hover:opacity-80 transition-opacity">
+        <p class="text-2xl font-semibold text-white">PPID</p>
+      </div>
+      <div class="text-center m-2.5 mx-6 cursor-pointer hover:opacity-80 transition-opacity">
+        <p class="text-2xl font-semibold text-white">LAPOR!</p>
+      </div>
+      <div class="text-center m-2.5 mx-6 cursor-pointer hover:opacity-80 transition-opacity">
+        <p class="text-2xl font-semibold text-white">SPMB</p>
+      </div>
+      <div class="text-center m-2.5 mx-6 cursor-pointer hover:opacity-80 transition-opacity">
+        <p class="text-2xl font-semibold text-white">Smartin</p>
+      </div>
+      <div class="text-center m-2.5 mx-6 cursor-pointer hover:opacity-80 transition-opacity">
+        <p class="text-2xl font-semibold text-white">cariyanlik</p>
+      </div>
+    </div>
+
+    <div class="flex justify-around items-start py-14 px-14 flex-wrap gap-24 border-b border-[#222]">
+      <div class="flex-1 min-w-[100px]">
+        <img src="images/logoUNS2.png" alt="Logo" class="w-36 h-auto mb-1">
+        <p class="text-sm text-[#ccc] leading-relaxed">
+          Jalan Ir. Sutami 36 Kentingan, Jebres, Surakarta, Jawa Tengah, Indonesia 57126.<br>
+          sebelasmaret@mail.uns.ac.id<br>
+          Telepon 0271-646994 | Faksimile: 0271-646655<br>
+          WA (+62) 851 5672 3341
+        </p>
+      </div>
+
+      <div class="flex-1 min-w-[100px]">
+        <h3 class="text-white mb-5 text-2xl font-bold">Peta Lokasi</h3>
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3953.158917760595!2d110.8572!3d-7.
+          5582!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a16885c3a31b7%3A0x5824cc7d3c3a19a
+          !2sUniversitas%20Sebelas%20Maret%20(UNS)!5e0!3m2!1sen!2sid!4v1700000000000"
+          width="270" height="170" style="border:0;" allowfullscreen loading="lazy" class="rounded">
+        </iframe>
+      </div>
+
+      <div class="flex-1 min-w-[100px]">
+        <h3 class="text-white mb-5 text-2xl font-bold">Layanan Sistem</h3>
+        <ul class="list-none p-0">
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Open Course Ware</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">SPADA UNS</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">SIAKAD UNS</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">SIMPEG UNS</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Kantor Hukum UNS</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Satgas PPK</a></li>
+        </ul>
+      </div>
+
+      <div class="flex-1 min-w-[100px]">
+        <h3 class="text-white mb-5 text-2xl font-bold">Portal Informasi</h3>
+        <ul class="list-none p-0">
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">SPMB UNS</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Akademik</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Kemahasiswaan</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Kepegawaian</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Laman UNS</a></li>
+          <li class="mb-2"><a href="#" class="text-[#ccc] no-underline text-sm hover:text-blue-500">Umpan Balik Laman</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="text-center py-2.5 px-5 pb-4">
+      <div class="mb-4">
+        <p class="font-semibold mb-2.5">Sosial Media UNS</p>
+        <div class="flex justify-center gap-5">
+          <a href="#" class="text-white text-xl hover:text-[#fdd835] transition-colors"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="text-white text-xl hover:text-[#fdd835] transition-colors"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="text-white text-xl hover:text-[#fdd835] transition-colors"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="text-white text-xl hover:text-[#fdd835] transition-colors"><i class="fab fa-tiktok"></i></a>
+          <a href="#" class="text-white text-xl hover:text-[#fdd835] transition-colors"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <hr class="border-none h-px bg-[#333333] my-4 mx-auto w-full">
+      <p class="text-xs text-[#ccc] mt-2.5">Copyright © 2025 Universitas Sebelas Maret</p>
+    </div>
+  </footer>
+
+
+  <div class="fixed bottom-5 right-5 bg-[#50c7fe] rounded-full w-12 h-12 flex justify-center items-center text-2xl cursor-pointer hover:bg-[#3ab5ec] transition-colors" title="Aksesibilitas">
+    🚹
+  </div>
+
+  <script>
+    const POST_ID = 11;
+    let postsData = [];
+
+    async function fetchPosts() {
+      const loading = document.getElementById('loadingIndicator');
+      const error = document.getElementById('errorMessage');
+      const container = document.getElementById('postsContainer');
+      const table = document.getElementById('postsTable');
+      const viewToggle = document.getElementById('viewToggle');
+      
+      try {
+        const response = await fetch(`https://jsonplaceholder.typicode.com/posts/11`);
+        
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        
+        const data = await response.json();
+        postsData = [data];
+        
+        loading.classList.add('hidden');
+        displayCardView(data);
+        container.classList.remove('hidden');
+        viewToggle.classList.remove('hidden');
+        
+      } catch (err) {
+        loading.classList.add('hidden');
+        error.classList.remove('hidden');
+        console.error('Error fetching posts:', err);
+      }
+    }
+    
+    function displayCardView(data) {
+      const container = document.getElementById('postsContainer');
+      container.innerHTML = `
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+          <div class="bg-gradient-to-r from-[#0f9ff8] to-[#0077b6] p-6">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="bg-white text-[#0077b6] w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl">
+                  ${data.id}
+                </div>
+                <h3 class="text-white font-bold text-lg">Post ID: 11</h3>
+              </div>
+              <i class="fas fa-file-alt text-white text-2xl"></i>
+            </div>
+          </div>
+          
+          <div class="p-6">
+            <h2 class="text-2xl font-bold text-[#0077b6] mb-4 capitalize leading-tight">
+              ${data.title}
+            </h2>
+            
+            <div class="border-l-4 border-[#fdd835] pl-4 py-2 bg-gray-50 rounded-r">
+              <p class="text-gray-700 leading-relaxed">
+                ${data.body}
+              </p>
+            </div>
+            
+            <div class="mt-6 flex items-center justify-between text-sm text-gray-500">
+              <div class="flex items-center gap-2">
+                <i class="fas fa-user"></i>
+                <span>User ID: ${data.userId}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-calendar"></i>
+                <span>Post #${data.id}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    
+    function displayTableView(data) {
+      const tableBody = document.getElementById('tableBody');
+      tableBody.innerHTML = `
+        <tr class="border-b border-gray-200 hover:bg-gray-50 transition-colors">
+          <td class="px-6 py-4 font-semibold text-[#0077b6]">${data.id}</td>
+          <td class="px-6 py-4 font-medium text-gray-800 capitalize">${data.title}</td>
+          <td class="px-6 py-4 text-gray-600">${data.body}</td>
+        </tr>
+      `;
+    }
+    
+    function showCardView() {
+      document.getElementById('postsContainer').classList.remove('hidden');
+      document.getElementById('postsTable').classList.add('hidden');
+      document.getElementById('cardViewBtn').classList.remove('bg-gray-500', 'hover:bg-gray-600');
+      document.getElementById('cardViewBtn').classList.add('bg-[#0077b6]', 'hover:bg-[#005f91]');
+      document.getElementById('tableViewBtn').classList.add('bg-gray-500', 'hover:bg-gray-600');
+      document.getElementById('tableViewBtn').classList.remove('bg-[#0077b6]', 'hover:bg-[#005f91]');
+    }
+    
+    function showTableView() {
+      document.getElementById('postsContainer').classList.add('hidden');
+      document.getElementById('postsTable').classList.remove('hidden');
+      displayTableView(postsData[0]);
+      document.getElementById('tableViewBtn').classList.remove('bg-gray-500', 'hover:bg-gray-600');
+      document.getElementById('tableViewBtn').classList.add('bg-[#0077b6]', 'hover:bg-[#005f91]');
+      document.getElementById('cardViewBtn').classList.add('bg-gray-500', 'hover:bg-gray-600');
+      document.getElementById('cardViewBtn').classList.remove('bg-[#0077b6]', 'hover:bg-[#005f91]');
+    }
+  
+    window.addEventListener('DOMContentLoaded', fetchPosts);
+  </script>
+
+</body>
+</html>
